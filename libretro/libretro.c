@@ -1380,36 +1380,36 @@ static void update_variables(bool startup)
 
        var.key = CORE_NAME "-GLideN64IniBehaviour";
        var.value = NULL;
-        if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
-        {
-           if (!strcmp(var.value, "late"))
-              GLideN64IniBehaviour = 0;
-           else if (!strcmp(var.value, "early"))
-              GLideN64IniBehaviour = 1;
-           else if (!strcmp(var.value, "disabled"))
-              GLideN64IniBehaviour = -1;
-        }
+       if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+       {
+          if (!strcmp(var.value, "late"))
+             GLideN64IniBehaviour = 0;
+          else if (!strcmp(var.value, "early"))
+             GLideN64IniBehaviour = 1;
+          else if (!strcmp(var.value, "disabled"))
+             GLideN64IniBehaviour = -1;
+       }
 
-        var.key = CORE_NAME "-txHiresTexturePath";
-        var.value = NULL;
-        if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
-        {
-           strncpy(txHiresTexturePath, var.value, sizeof(txHiresTexturePath) - 1);
-           txHiresTexturePath[sizeof(txHiresTexturePath) - 1] = '\0';
-        }
+       var.key = CORE_NAME "-txHiresTexturePath";
+       var.value = NULL;
+       if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+       {
+          strncpy(txHiresTexturePath, var.value, sizeof(txHiresTexturePath) - 1);
+          txHiresTexturePath[sizeof(txHiresTexturePath) - 1] = '\0';
+       }
 
-        var.key = CORE_NAME "-txCachePath";
-        var.value = NULL;
-        if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
-        {
-           strncpy(txCachePathOverride, var.value, sizeof(txCachePathOverride) - 1);
-           txCachePathOverride[sizeof(txCachePathOverride) - 1] = '\0';
-        }
+       var.key = CORE_NAME "-txCachePath";
+       var.value = NULL;
+       if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+       {
+          strncpy(txCachePathOverride, var.value, sizeof(txCachePathOverride) - 1);
+          txCachePathOverride[sizeof(txCachePathOverride) - 1] = '\0';
+       }
 
-        var.key = CORE_NAME "-cpucore";
-        var.value = NULL;
-        if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
-        {
+       var.key = CORE_NAME "-cpucore";
+       var.value = NULL;
+       if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+       {
           if (!strcmp(var.value, "pure_interpreter"))
              r4300_emumode = EMUMODE_PURE_INTERPRETER;
           else if (!strcmp(var.value, "cached_interpreter"))
