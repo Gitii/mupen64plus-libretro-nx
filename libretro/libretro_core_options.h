@@ -1022,6 +1022,32 @@ struct retro_core_option_v2_definition option_defs_us[] = {
         },
         "late"
     },
+    {
+        CORE_NAME "-txHiresTexturePath",
+        "Custom Hi-Res Texture Path",
+        NULL,
+        "(GLN64) Override the hi-res texture pack directory. Set to an absolute path, or leave empty for default ({system}/Mupen64plus/hires_texture). Set via frontend.",
+        "Override the hi-res texture pack directory. Set to an absolute path, or leave empty for default. Set via frontend.",
+        "gliden64",
+        {
+            {"", "Default"},
+            { NULL, NULL },
+        },
+        ""
+    },
+    {
+        CORE_NAME "-txCachePath",
+        "Custom Texture Cache Path",
+        NULL,
+        "(GLN64) Override the texture cache (.htc) directory. Set to an absolute path, or leave empty for default ({system}/Mupen64plus/cache). Set via frontend.",
+        "Override the texture cache (.htc) directory. Set to an absolute path, or leave empty for default. Set via frontend.",
+        "gliden64",
+        {
+            {"", "Default"},
+            { NULL, NULL },
+        },
+        ""
+    },
 #ifdef HAVE_PARALLEL_RDP
     {
         CORE_NAME "-parallel-rdp-synchronous",

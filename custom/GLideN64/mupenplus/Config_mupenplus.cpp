@@ -221,6 +221,13 @@ extern "C" void Config_LoadConfig()
 	config.textureFilter.txHiresVramLimit = MaxHiResTxVramLimit;
 	config.frameBufferEmulation.nativeResFactor = EnableNativeResFactor;
 
+	if (txHiresTexturePath[0] != '\0') {
+		mbstowcs(config.textureFilter.txPath, txHiresTexturePath, PLUGIN_PATH_SIZE);
+	}
+	if (txCachePathOverride[0] != '\0') {
+		mbstowcs(config.textureFilter.txCachePath, txCachePathOverride, PLUGIN_PATH_SIZE);
+	}
+
 	config.generalEmulation.hacks = hacks;
 
 	// Late

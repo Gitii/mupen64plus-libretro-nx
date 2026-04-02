@@ -137,6 +137,8 @@ extern uint32_t EnableN64DepthCompare;
 extern uint32_t EnableThreadedRenderer;
 extern uint32_t EnableCopyAuxToRDRAM;
 extern uint32_t GLideN64IniBehaviour;
+extern char txHiresTexturePath[260];
+extern char txCachePathOverride[260];
 
 // Overscan Options
 extern uint32_t EnableOverscan;
